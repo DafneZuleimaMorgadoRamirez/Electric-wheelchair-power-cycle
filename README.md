@@ -1,7 +1,6 @@
 # Electric-wheelchair-power-cycle
-Electric wheelchair power cycle calculation in MATLAB from 3D inertial sensors
 
-## Electric Wheelchair Power & Drive Cycle Analysis (MATLAB)
+##Electric wheelchair power cycle calculation in MATLAB from 3D inertial sensors
 
 This repository contains the custom MATLAB processing scripts and numerical validation models for constructing electric wheelchair drive and power cycles using the microtrip methodology. It is specific to the five standard urban slopes used in the work that is published in the research paper Morgado Ramirez, D. Z., Rasha, L., Barbareschi, G., Suzuki, T., Caplan, I., McKinnon, I., Brett, D. J. L., & Holloway, C. (2019). Adjusted method to calculate an electric wheelchair power cycle: fuel cell implementation example. Journal of Energy Storage, 23, 371–380. [https://doi.org/10.1016/j.est.2019.01.027](https://doi.org/10.1016/j.est.2019.01.027)
 
@@ -13,38 +12,38 @@ The open data set contains electric wheelchair power and driving cycles in simul
 
 ---
 
-## 🛠️ Overview of Code & Methodology
+## 🛠️ Overview of methodology
 
-The scripts in this repository perform signal processing and power cycle calculations on multi-channel sensor telemetry:
-1. Signal Processing & Filtering: Timestamp synchronisation across asynchronous sensor streams (IMU wheel rotation & Hall effect battery current logger). * Moving average filtering (window = 100). * Zero-phase 5th-order low-pass Butterworth filtering (1 Hz cutoff frequency) applied to speed and power telemetry.
-2. Microtrip Processing & Drive Cycle Construction: Extraction of representative microtrips across five standard urban surfaces (flat pavement, 2.5% cross-slope, 4% cross-slope, 6.1% ascending ramp, 12% bus ramp). Combination of microtrips into representative electric wheelchair drive cycles (UCL-EWDC) and power cycles (UCL-EWPC).
-3. Numerical Validation: Vehicle dynamics modelling estimating battery power draw ($P_E$) and comparing numerical vs. experimental power cycles (achieving 1.07% maximum power error margin).
+The scripts in this repository perform signal processing and power cycle calculations of data from 3D inertial sensors on the wheel of an electric wheelchair
+
+1. Filtering
+2. Resampling
+3. Distance calculation
+4. Velocity calculation
+5. Combining microtrips into a power cycle
+6. Comparing a numerical vs an experimental power cycle
 
 ---
 
 ## 📂 Repository contents
 
-MATLAB scripts
+#MATLAB scripts
 
-Main programme: DistanceVelocity.m : basic steps to filter and calculate velocity or distance from XSENS sensors attached to wheel of an electric wheelchair.
+#Main programme
+'DistanceVelocity.m' : basic steps to filter and calculate velocity or distance from XSENS sensors attached to wheel of an electric wheelchair.
 
-Functions called by main programme
-resampleVector.m :interpolation with a spline to change sampling rate of any data
-createfigure6vectors: specifically to create a figure for the x and y data of six 3D inertial sensors. No z data.
+#Functions called by main programme
+'resampleVector.m' :interpolation with a spline to change sampling rate of any data
+'createfigure6vectors.m' : specifically to create a figure for the x and y data of six 3D inertial sensors. No z data.
 
-Extras
-DataTipModified.m : used to display the position of the data cursor while exploring a figure with data
-xlswrite1.m : I made this one because because in the presence of a Google Desktop Search installation, calling Add, and then SaveAs after adding data, to create a new Excel file, will leave an Excel process hanging and this xlswrite is a workaround that to prevent the Excel process hanging.
-CreateEvalPolyfit.m : create figure and evaluate a polynomial fit
-EditPowerCycle.m : to fine tune the power cycle data specifically for the IEEE paper
-Get_data_from_Plot.m : create data vectors from plot
-DistanceCalculation.m : calculate distance from 3D inertial sensors
-MovingAverageFilters.m : code use to test and find most suitable filter settings
-
-Add files names and what they do here
-MATLAB script for signal filtering (Butterworth algorithm) and time-series synchronisation.
-MATLAB script calculating mean, peak power, and MAD for representative microtrip selection.
-Mathematical vehicle dynamics model calculating estimated power draw.
+#Extras
+'DataTipModified.m' : used to display the position of the data cursor while exploring a figure with data
+'xlswrite1.m' : I made this one because because in the presence of a Google Desktop Search installation, calling Add, and then SaveAs after adding data, to create a new Excel file, will leave an Excel process hanging and this xlswrite is a workaround that to prevent the Excel process hanging.
+'CreateEvalPolyfit.m' : create figure and evaluate a polynomial fit
+'EditPowerCycle.m' : to fine tune the power cycle data specifically for the IEEE paper
+'Get_data_from_Plot.m' : create data vectors from plot
+'DistanceCalculation.m' : calculate distance from 3D inertial sensors
+'MovingAverageFilters.m' : code use to test and find most suitable filter settings
 
 ---
 
